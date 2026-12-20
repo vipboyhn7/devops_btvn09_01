@@ -1,0 +1,14 @@
+# Chỉ định Docker image có sẵn JDK 17 và Gradle
+image: gradle:jdk17
+
+# Khai báo stages đúng cú pháp mảng YAML (có dấu "-" và thụt lề 2 dấu cách)
+stages:
+  - build_app
+
+# Job build ứng dụng Spring Boot bằng Gradle
+build_job:
+  stage: build_app
+  before_script:
+    - chmod +x ./gradlew
+  script:
+    - ./gradlew clean build -x test
